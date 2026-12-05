@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy on FonTok</title>
+<meta name="description" content="What FonTok stores, what Bluesky, the host and Google advertising receive when you use it, and the choices you have.">
+<meta name="google-adsense-account" content="ca-pub-6902036215671960">
+<link rel="canonical" href="https://fontok.app/privacy/">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#e6e9f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161b2b" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/pages.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="wordmark" href="/"><img class="mark" src="/mark.svg" alt="" width="28" height="28">FonTok</a>
+  <a class="open" href="/">Open FonTok</a>
+</header>
+
+<div class="frame">
+  <nav class="pages" aria-label="About FonTok">
+    <a href="/about/">About</a>
+    <a href="/how-it-works/">How it works</a>
+    <a href="/privacy/" aria-current="page">Privacy</a>
+    <a href="/terms/">Terms</a>
+    <a href="/child-safety/">Child safety</a>
+    <a href="/android/">Android test</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+  <main>
+<h1>Privacy</h1>
+<p class="updated">Last updated 5 December 2026</p>
+<p class="lede">FonTok stores none of your data on servers of its own. It is a web page that runs in your browser and talks directly to Bluesky. Auraeon runs one small server, for battles and chat between friends, which is described below and keeps nothing. This page names every other party involved and what each one receives.</p>
+
+<h2>What FonTok collects</h2>
+<p>FonTok has no account system, no database of its own and no analytics. Auraeon, which makes FonTok, cannot see what you read, search for or post through it, and never receives your Bluesky password or your session.</p>
+<p>If you email us, we keep your message and address for as long as it takes to answer you and to keep a record of the exchange.</p>
+
+<h2>What is kept in your browser</h2>
+<ul>
+  <li><strong>Your sign-ins.</strong> When you sign in, the keys that keep you signed in are saved in your browser’s storage for fontok.app, along with a note of which account is in use. If you sign in to more than one account, each has its own keys, and FonTok keeps a list of those accounts (name, handle and the address of the profile picture) so you can switch between them. All of this stays on your device. Signing out of an account deletes its keys and its entry in the list, and asks your Bluesky server to end that session.</li>
+  <li><strong>What lets FonTok start quickly.</strong> For each account signed in here: the address of the Bluesky server that holds it, which moderation services (labelers) it subscribes to, and what their labels mean. With these on hand, FonTok can ask for your first posts as soon as it opens, without first waiting for them to be looked up again. They are refreshed every time FonTok starts, never leave your device, and are deleted when you sign that account out.</li>
+  <li><strong>A count of your likes.</strong> So that it can pause likes before your account reaches Bluesky’s limit on activity, FonTok keeps a tally for each account signed in here of how much it has written for likes and thrown hearts in each minute of the last day. It holds numbers only, never which posts. It stays on your device and is deleted when you sign that account out.</li>
+  <li><strong>A battle link you opened.</strong> If you open someone’s battle link, the handle in it is kept in that browser tab until FonTok has walked you to the battle or you turn it down, so that it survives the trip to Bluesky to sign in. It is gone when the tab closes. Opening a link tells its owner nothing.</li>
+  <li><strong>Notices you have closed.</strong> That you closed the line about the Android test, so it is not shown again.</li>
+  <li><strong>Your choices in Settings.</strong> The colours, the text size, whether the feed runs sideways or up and down, whether videos play by themselves, whether monsters turn up in feeds, whether you have met your first monster, which monsters you have met, the feed FonTok opens on, whether the launcher is shown, the throw it has ready, the mouse button for a quick throw, and your last count of kit points and the kits you own, whether thrown hearts are shown under posts, whether link previews are looked up as you type, whether sound is on and whether a chime plays for challenges and messages, the ultimate you have equipped and the skin chosen for each, how far your ultimate is charged against monsters (until you close FonTok), how sharp your practice partner has become, and, for each account that has turned online status on, how it chose to show.</li>
+  <li><strong>An offline page.</strong> A small page that FonTok shows when it cannot reach the network. It holds nothing about you.</li>
+</ul>
+<p>FonTok’s own code sets no cookies. Clearing the site data for fontok.app in your browser removes everything listed here.</p>
+
+<h2>Throws with the launcher</h2>
+<p>When you like a post with the launcher, FonTok gives the post an ordinary Bluesky like and also saves a small record to your Bluesky account that says which throw of which kit you threw at which post. Like a like, that record is public: anyone can read it from your account, and other FonTok readers see a count of the hearts thrown at a post. Taking your like off the post removes it. FonTok keeps no copy of its own.</p>
+<p>The record also names the author of the post, so that the hearts thrown at one person’s posts can be counted. Your kit points are worked out from public records: FonTok asks Constellation (described next) for the throws that name you as the author, and reads the counts of first battles and of monsters from your account. The result is kept in your browser and nowhere else.</p>
+<p>When you unlock a kit with points, FonTok saves a small record to your Bluesky account that names the kit and what it cost. It is public in the same way, and it is how the kit follows you to another device. FonTok keeps no copy of its own.</p>
+<p>When you beat a monster in a feed, FonTok saves one record to your Bluesky account: how many monsters you have beaten, how many with each kit, the kit points they earned, the points and mastery earned on the last day you beat one, which ultimates and skins for ultimates monsters have left you, and which monsters’ cards you have collected, with how many times you have beaten each. It is public in the way a like is, and it says nothing about what you were reading. A kit that a monster leaves behind is saved the way a bought kit is. Your browser keeps a copy of the record so the numbers show at once. Throws at a monster are not saved anywhere, and signed out nothing is saved at all.</p>
+<p>To show those counts, your browser asks Constellation about each liked post you look at. Constellation is a public index of Bluesky records run by microcosm.blue, which is neither Auraeon nor Bluesky. It sees your IP (Internet Protocol) address and the address of each post asked about. You can switch this off in Settings, under “Show thrown hearts under posts”; then nothing is looked up. Hearts you throw yourself are still saved to your account. To stop that as well, switch off “Show the launcher” in Settings and like posts with the heart under each one.</p>
+
+<h2>Online status</h2>
+<p>Online status is off until you turn it on, in Settings or in the Friends panel, and it is set for each account apart. While it is on and you show as Online, Away or Busy, FonTok saves one small record to your Bluesky account that holds that word and the time, and saves it again every couple of minutes while FonTok is on your screen. The record is public, like a like: FonTok shows your status only to people you follow who follow you back, but anyone who looks in your account can read it. Choosing Invisible, turning the setting off, signing out and changing account all delete the record. If you simply close FonTok, the record stays in your account with its last time on it, and other people’s FonTok stops counting it within about five minutes.</p>
+<p>To see which friends are on FonTok, your browser keeps a connection open to Jetstream, a public stream of changes to Bluesky records run by Bluesky, and asks it only for status records. Bluesky sees your IP (Internet Protocol) address there, as it does elsewhere. The stream names every account that sets a FonTok status; for each one, your browser asks Bluesky whether you follow each other, shows those who do, and drops the rest. Auraeon runs no part of this and receives none of it. With online status off, nothing is saved and nothing is looked up.</p>
+
+<h2>Battles between friends</h2>
+<p>While online status is on, your browser also keeps a connection open to FonTok’s battle relay, a small server run by Auraeon and reached through Cloudflare. It is what lets a friend challenge you this second, and what keeps the score of a battle so that neither player’s device decides it. To say who you are, your browser asks your account’s own server for a signed pass that lasts about a minute and sends that; the relay never receives your password or your session.</p>
+<p>The relay sees your account’s identifier, your IP (Internet Protocol) address (as does Cloudflare, which carries the connection), which kit you are using, which ultimate you have equipped and the skin you chose for it (both of which it tells the other player only when you use it) and, during a battle, your throws and changes of stance. When a challenge is sent it asks Bluesky’s public service whether the two accounts follow each other. All of this is held in memory only while you are connected. Nothing is written to disk, the relay’s log holds counts and never an account (once a day it notes how many battles were played and the most people connected at once), and no record of a battle is kept or posted anywhere, apart from the one number described next. With online status off there is no connection.</p>
+
+<p>A first battle with a friend, played to its end, earns you both kit points, for your first five friends. To count them, FonTok saves one number to your Bluesky account: how many friends you have had a first battle with, from 0 to 5. It is public in the way a like is. It does not say who they were, when you played or who won. So that the same friend is not counted twice, this browser keeps its own list of those friends; that list stays on your device.</p>
+<h2>Chat between friends</h2>
+<p>Friends who are both on FonTok can send each other short messages. A message travels over the same connection to the relay, which passes it to your friend and forgets it: it is not written to disk, not copied, and not put in the log. The relay sees the text for the moment it takes to pass on, along with who it is from and who it is for, and Cloudflare carries the connection as it does for battles. The messages are not end-to-end encrypted, so do not send anything here that must stay secret.</p>
+<p>On your device and your friend’s, what was said is held in the page’s memory only. It is gone when the page is closed or reloaded or the account is changed, and FonTok cannot bring it back. The relay only passes messages between accounts that follow each other, and FonTok drops messages from anyone you have muted. “Chat with friends” in Settings turns it off; so does turning online status off. These are not Bluesky’s direct messages, which FonTok does not read or send.</p>
+
+<h2>Sounds and notifications</h2>
+<p>The sounds are made by your browser from a few notes described in FonTok’s own code; nothing is fetched to play them. A notification, if you turn notifications on, is shown by your own browser when a challenge or a chat message reaches the page. FonTok has no push service: no server of ours can send you a notification, and none learns that you have them on. These choices are kept on your device.</p>
+
+<h2>Buying an unlock in the Android app</h2>
+<p>In the Android app from Google Play, a kit, an ultimate or a skin can be unlocked with money. Nothing is sold on the website. The payment is made to Google Play, with whatever way of paying you have set up there. FonTok never sees your card or any other payment details.</p>
+<p>When a payment goes through, Google hands the app a token for that purchase. The app uses it once, to tell Google that what you bought was delivered, and does not keep it. What you unlocked is then saved to your Bluesky account in the same public record as anything unlocked with points or left by a monster. The record does not say that money was paid, but someone who reads it could work that out, because a kit unlocked with points is recorded with its price in points.</p>
+<p>Auraeon, as the seller, sees in Google Play what any seller sees about an order: an order number, what was bought, the price and tax, the date and the country it was bought in (in some countries also the region and postcode, which Google passes on for tax). Google says in its notice that it shares certain personal information with the developer you buy from. Auraeon is not given your Bluesky handle, and FonTok keeps no list of purchases on any server of its own. Google’s own handling of your payment is described in <a href="https://payments.google.com/payments/apis-secure/get_legal_document?ldo=0&amp;ldt=privacynotice&amp;ldl=en">the Google Payments privacy notice</a>.</p>
+
+<h2>Testing the Android app</h2>
+<p>People who join the test of FonTok for Android do so by joining a Google Group that Auraeon runs. Auraeon then sees the email address of the Google account they joined with; other testers do not. The address is used for the test and for nothing else, the group is deleted when the test ends, and anyone can leave it sooner from Google Groups. Someone who asks by email to be added by hand gives us the same address that way. Google runs the testing programme itself and shares with Auraeon what it shares with every app’s maker, such as crash reports.</p>
+
+<h2>Feedback you send</h2>
+<p>“Send feedback” opens your own email app with a message addressed to contact@auraeon.com. Nothing leaves your device until you send that email. If you leave “Include details about this device” ticked, the message also lists the FonTok build, your browser, your screen size and your colour setting. It never includes your handle unless you write it yourself.</p>
+
+<h2>What Bluesky receives</h2>
+<p>Everything you read or do in FonTok is a request from your browser to Bluesky’s services, or to the server that hosts your account if it is hosted elsewhere.</p>
+<ul>
+  <li>Signed out, FonTok reads from Bluesky’s public service.</li>
+  <li>Signed in, it reads and writes through your account’s server, using the session you approved.</li>
+  <li>Pictures, video and GIFs in posts load from Bluesky’s media servers. A GIF is fetched when it comes on screen.</li>
+  <li>When you write a post with a link, the link’s address is sent to Bluesky’s preview service to fetch a title and picture.</li>
+  <li>A video you post is sent to Bluesky’s video service, which converts it before it appears in your post.</li>
+  <li>A report you file goes to Bluesky’s moderation service.</li>
+</ul>
+<p>Those services see your IP (Internet Protocol) address and each request, as they would from any Bluesky app. Posts, likes, reposts and follows made through FonTok are public on the Bluesky network.</p>
+<p>Bluesky’s handling of this information is described in <a href="https://bsky.social/about/support/privacy-policy">Bluesky’s privacy policy</a>. If your account lives on another host, that host’s policy applies as well.</p>
+
+<h2>Hosting and fonts</h2>
+<p>The files that make up FonTok are served by GitHub Pages. GitHub receives your IP address when your browser fetches them and may keep it in its logs, as set out in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
+<p>The typefaces are loaded from Google Fonts, so Google receives your IP address when your browser fetches them.</p>
+
+<h2>Advertising</h2>
+<p>FonTok is built to show advertisements supplied by Google AdSense. The ad spaces are switched off at present, so none of what follows happens until they are switched on; this section describes what applies then. Advertising is the part of FonTok that involves cookies and data about your visit.</p>
+<ul>
+  <li>Third-party vendors, including Google, use cookies to serve ads based on your earlier visits to FonTok and to other websites.</li>
+  <li>Google’s advertising cookies let Google and its partners serve ads to you based on your visits to this site and to other sites on the internet.</li>
+  <li>You can switch off personalised advertising in <a href="https://adssettings.google.com">Google’s Ads Settings</a>. You can also opt out of some other vendors’ advertising cookies at <a href="https://www.aboutads.info/choices/">aboutads.info</a>.</li>
+  <li>Google explains its side in <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use our services</a>.</li>
+</ul>
+<p>FonTok does not send Google your Bluesky handle or tell it which posts you read. Google’s advertising code runs in the page and receives what an advertisement on any web page receives: your IP address, details of your browser and device, the cookies Google has set, and the address of the page.</p>
+<p>FonTok limits where ads appear. An ad is requested only when its space is about to come into view. No ads are requested for an account that has adult content switched on in its Bluesky settings, and none are placed under a post that carries a content warning.</p>
+
+<h2>Children</h2>
+<p>FonTok is not directed at children under 13. Bluesky sets its own minimum age for accounts.</p>
+
+<h2>Your choices</h2>
+<ul>
+  <li>Turn off “Online status” in Settings, which deletes your status record.</li>
+  <li>Sign out of FonTok, or withdraw its access from the settings of your Bluesky account.</li>
+  <li>Clear the site data for fontok.app in your browser.</li>
+  <li>Change your advertising choices with the links in the Advertising section.</li>
+  <li>Delete a post from its menu in FonTok, or manage your posts and account in any Bluesky app.</li>
+</ul>
+<p>Because FonTok keeps no personal data on servers of its own, Auraeon has nothing to export or delete for you beyond any email you have sent. Requests about your Bluesky data go to Bluesky or to the host of your account, and requests about advertising data go to Google.</p>
+
+<h2>Changes to this page</h2>
+<p>When this page changes, the date at the top changes with it.</p>
+
+<h2>Contact</h2>
+<p>Questions about privacy on FonTok go to <a href="mailto:contact@auraeon.com">contact@auraeon.com</a>.</p>
+  </main>
+</div>
+
+<footer>
+  <p>FonTok is made by <a href="https://auraeon.com">Auraeon</a>. It is an independent app and is not affiliated with Bluesky Social PBC.</p>
+  <p><a href="mailto:contact@auraeon.com">contact@auraeon.com</a></p>
+</footer>
+
+</body>
+</html>

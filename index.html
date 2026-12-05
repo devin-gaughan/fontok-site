@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FonTok</title>
+<meta name="description" content="FonTok is a reader for Bluesky where posts slide sideways, one upright column at a time.">
+<meta name="google-adsense-account" content="ca-pub-6902036215671960">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#e6e9f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161b2b" media="(prefers-color-scheme: dark)">
+<!-- The colour theme, text size and feed direction chosen in Settings, applied before anything
+     is drawn so a reload does not flash the wrong ones (see src/appprefs.ts). -->
+<script>
+try {
+  var t = localStorage.getItem('fontok.theme')
+  if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
+  var s = localStorage.getItem('fontok.textSize')
+  if (s === '93.75' || s === '112.5' || s === '125') document.documentElement.style.fontSize = s + '%'
+  if (localStorage.getItem('fontok.feedAxis') === 'down') document.documentElement.classList.add('feed-down')
+} catch (e) {}
+// A head start on the first posts: while the app itself is still loading, open a connection to
+// the server that holds the account last used here (noted by src/session.ts).
+try {
+  var p = localStorage.getItem('fontok.pds')
+  if (p && /^https:\/\/[a-z0-9.-]+(:\d+)?$/.test(p)) {
+    var l = document.createElement('link')
+    l.rel = 'preconnect'
+    l.href = p
+    l.crossOrigin = 'anonymous'
+    document.head.appendChild(l)
+  }
+} catch (e) {}
+</script>
+<!-- Signed out, posts come from Bluesky's public address. Pictures always come from its picture servers. -->
+<link rel="preconnect" href="https://public.api.bsky.app" crossorigin>
+<link rel="preconnect" href="https://cdn.bsky.app">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/index-PCvEPcSk.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-D3H-uWIc.css">
+</head>
+<body>
+
+<header class="bar">
+  <!-- The mark and name lead back to the feed FonTok opens on, loaded afresh. -->
+  <h1><a href="/" id="home-link" title="Back to the start, with the newest posts"><img class="mark" src="/mark.svg" alt="" width="28" height="28"><span class="name">FonTok</span></a></h1>
+  <nav class="sources" aria-label="Feeds and pages">
+    <!-- Small screens, where this bar sits at the bottom: the heart launcher
+         (src/heart.ts). The feed on screen is named in the ribbon at the top. -->
+    <button type="button" class="bar-narrow heart" id="heart-btn" aria-label="Launcher: tap to choose a throw, hold to fire" title="Launcher: tap to choose a throw, hold to fire"></button>
+    <button type="button" class="bar-wide" id="following-btn" aria-pressed="false" hidden>Following</button>
+    <button type="button" class="bar-wide" id="discover-btn" aria-pressed="false">Discover</button>
+    <button type="button" class="bar-wide" id="feeds-btn" aria-pressed="false">Feeds</button>
+  </nav>
+  <form class="lookup" id="lookup-form" role="search">
+    <label class="visually-hidden" for="lookup-input">Search posts and people, or enter a handle or Bluesky link</label>
+    <input id="lookup-input" name="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Search, or @handle">
+    <button type="submit" class="bar-wide tool" id="search-go" aria-label="Search" title="Search"></button>
+    <button type="button" class="bar-narrow" id="search-close">Cancel</button>
+  </form>
+  <!-- Small screens: search folds into this button and opens along the top of the screen. -->
+  <button type="button" class="bar-narrow tool" id="search-open" aria-label="Search"></button>
+  <div class="session" id="session"></div>
+  <!-- Small screens: the grip along the top of the bar. Pressing it, or
+       sliding the bar up, opens the tray of feeds, accounts and settings. -->
+  <button type="button" class="bar-narrow grip" id="tray-btn" aria-label="Feeds, accounts and settings" aria-haspopup="dialog"></button>
+  <!-- Wide screens: Settings, feedback, About and Install live in this menu. -->
+  <button type="button" class="bar-wide tool" id="more-btn" aria-label="More" title="More" aria-haspopup="menu"></button>
+</header>
+
+<div class="subbar">
+  <button type="button" id="back-btn" hidden>Back</button>
+  <p class="status" id="status" aria-live="polite">Starting FonTok.</p>
+  <div class="steps">
+    <button type="button" id="prev-btn">Previous</button>
+    <button type="button" id="next-btn">Next</button>
+  </div>
+</div>
+
+<!-- A line of news from FonTok itself, when there is any (src/notice.ts). -->
+<div class="notice" id="notice" hidden></div>
+
+<noscript>
+  <div class="no-script">
+    <p>FonTok is a reader for Bluesky where posts slide sideways, one upright column at a time. It needs JavaScript to load posts, and JavaScript is switched off in this browser.</p>
+    <p>These pages read without it: <a href="/about/">About FonTok</a>, <a href="/how-it-works/">How it works</a>, <a href="/privacy/">Privacy</a>, <a href="/terms/">Terms</a>, <a href="/android/">the Android test</a> and <a href="/contact/">Contact</a>.</p>
+  </div>
+</noscript>
+
+<div class="views" id="views"></div>
+
+
+<dialog class="sheet" id="signin-dialog" aria-labelledby="signin-title">
+  <form id="signin-form" method="dialog">
+    <h2 id="signin-title">Sign in with Bluesky</h2>
+    <label for="signin-handle">Your Bluesky handle</label>
+    <input id="signin-handle" name="handle" type="text" inputmode="url" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="you.bsky.social" required>
+    <p class="note">Bluesky asks you to approve FonTok on its own page. FonTok never sees your password.</p>
+    <p class="note error" id="signin-error" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" id="signin-cancel">Cancel</button>
+      <button type="submit" class="primary" id="signin-submit">Continue to Bluesky</button>
+    </div>
+    <p class="note signin-new">No Bluesky account yet? <button type="button" class="linklike" id="signin-create">Create one on Bluesky</button></p>
+  </form>
+</dialog>
+
+</body>
+</html>

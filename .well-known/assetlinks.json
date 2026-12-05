@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.fontok",
+      "sha256_cert_fingerprints": [
+        "BE:F1:FC:1A:9D:5E:A6:A7:E8:2C:06:4B:7F:EB:86:FB:44:45:6B:18:D9:E4:09:D7:C7:35:6C:47:FE:25:2D:CE",
+        "7B:08:AF:FB:1E:BF:8C:A9:FC:51:10:31:A7:AC:96:77:8A:15:04:58:C9:28:18:85:FD:19:1B:49:18:12:0F:A6"
+      ]
+    }
+  }
+]
